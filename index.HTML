@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nidhi Computer Education Center Sariya</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eaf1ff;
+  color: #102d62;
+}
+
+/* Header */
+header {
+  background: linear-gradient(120deg, #002c78, #0876db);
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+  border-bottom: 5px solid #ffdf00;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+  color: #ffdf00;
+}
+
+header p {
+  font-size: 18px;
+  margin: 8px;
+}
+
+header h2 {
+  display: inline-block;
+  background: #ffdf00;
+  color: #002c78;
+  padding: 10px 25px;
+  border-radius: 30px;
+}
+
+/* Background classroom */
+.hero {
+  background:
+    linear-gradient(rgba(0,35,90,0.35), rgba(0,35,90,0.45)),
+    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=85");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 30px 12px;
+}
+
+/* Main layout */
+.main {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Courses */
+.courses {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #0005;
+  margin-top: 20px;
+}
+
+.courses h2 {
+  background: #ffdf00;
+  color: #002c78;
+  text-align: center;
+  padding: 15px;
+  margin: 0;
+}
+
+.courses ul {
+  list-style: none;
+  padding: 15px;
+  margin: 0;
+}
+
+.courses li {
+  padding: 12px 5px;
+  font-weight: bold;
+  font-size: 18px;
+  border-bottom: 1px solid #ddd;
+}
+
+.courses li::before {
+  content: "✔ ";
+  color: #0876db;
+}
+
+/* Form */
+.form-box {
+  background: rgba(255,255,255,0.96);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px #0006;
+}
+
+.form-title {
+  background: #034da7;
+  color: white;
+  text-align: center;
+  padding: 18px;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.form-content {
+  padding: 22px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+label {
+  display: block;
+  margin: 14px 0 7px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #b7c7df;
+  border-radius: 7px;
+  font-size: 16px;
+  background: white;
+}
+
+textarea {
+  height: 90px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 8px;
+  background: #034da7;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #002c78;
+}
+
+button:disabled {
+  background: gray;
+}
+
+#message {
+  text-align: center;
+  font-weight: bold;
+  font-size: 17px;
+  margin-top: 18px;
+}
+
+/* Footer */
+footer {
+  background: #002c78;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  border-top: 5px solid #ffdf00;
+  font-size: 17px;
+}
+
+footer strong {
+  color: #ffdf00;
+}
+
+/* Mobile responsive */
+@media(max-width:700px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .courses {
+    margin-top: 0;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-content {
+    padding: 16px;
+  }
+
+  .hero {
+    background-attachment: scroll;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Nidhi Computer Education Center</h1>
+  <p>Sariya, Chhattisgarh</p>
+  <p><b>Learn • Practice • Grow</b></p>
+  <h2>Online Admission Form</h2>
+  <p>अपना ऑनलाइन प्रवेश फॉर्म भरें</p>
+</header>
+
+<section class="hero">
+
+<div class="main">
+
+<!-- Course Details -->
+<div class="courses">
+  <h2>Our Courses</h2>
+  <ul>
+    <li>Basic Computer</li>
+    <li>Tally Prime</li>
+    <li>DCA</li>
+    <li>PGDCA</li>
+    <li>Hindi & English Typing</li>
+    <li>AI Course</li>
+    <li>MS Office</li>
+  </ul>
+</div>
+
+<!-- Admission Form -->
+<div class="form-box">
+
+<div class="form-title">
+  Student Biodata
+</div>
+
+<div class="form-content">
+
+<form id="admissionForm">
+
+<div class="row">
+
+<div>
+<label>Student Full Name *</label>
+<input name="Student Name" placeholder="Enter Student Name" required>
+</div>
+
+<div>
+<label>Father Name *</label>
+<input name="Father Name" placeholder="Enter Father Name" required>
+</div>
+
+<div>
+<label>Mother Name *</label>
+<input name="Mother Name" placeholder="Enter Mother Name" required>
+</div>
+
+<div>
+<label>Mobile Number *</label>
+<input name="Mobile" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10 Digit Mobile No." required>
+</div>
+
+<div>
+<label>Email Address</label>
+<input name="Email" type="email" placeholder="Enter Email Address">
+</div>
+
+<div>
+<label>Date of Birth *</label>
+<input name="Date of Birth" type="date" required>
+</div>
+
+</div>
+
+<label>Full Address *</label>
+<textarea name="Address" placeholder="Village, Post, District, State" required></textarea>
+
+<label>Select Course *</label>
+<select name="Course" required>
+<option value="">Select Course</option>
+<option>Basic Computer</option>
+<option>Tally Prime</option>
+<option>DCA</option>
+<option>PGDCA</option>
+<option>Hindi & English Typing</option>
+<option>AI Course</option>
+<option>MS Office</option>
+</select>
+
+<label>Qualification *</label>
+<select name="Qualification" required>
+<option value="">Select Qualification</option>
+<option>10th</option>
+<option>12th</option>
+<option>Graduate</option>
+<option>Post Graduate</option>
+<option>Other</option>
+</select>
+
+<button type="submit" id="submitBtn">
+Submit Admission
+</button>
+
+<p id="message"></p>
+
+</form>
+
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<p><strong>Nidhi Computer Education Center Sariya</strong></p>
+<p>Contact: 9131431516 / 9302553075</p>
+<p>Better Education • Brighter Future</p>
+</footer>
+
+<script>
+
+const form = document.getElementById("admissionForm");
+const message = document.getElementById("message");
+const btn = document.getElementById("submitBtn");
+
+// Apni SheetDB API URL yahan lagaye
+const API_URL = "PASTE_YOUR_NEW_SHEETDB_API_URL_HERE";
+
+form.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  btn.disabled = true;
+  btn.textContent = "Submitting...";
+  message.textContent = "";
+
+  const data = {};
+
+  new FormData(form).forEach((value, key) => {
+    data[key] = value;
+  });
+
+  try {
+
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        data: [data]
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Submission failed");
+    }
+
+    message.textContent =
+      "Admission Submitted Successfully!";
+
+    message.style.color = "green";
+    form.reset();
+
+  } catch (error) {
+
+    message.textContent =
+      "Submission Failed! Please Try Again.";
+
+    message.style.color = "red";
+
+  }
+
+  btn.disabled = false;
+  btn.textContent = "Submit Admission";
+
+});
+
+</script>
+
+</body>
+</html>
