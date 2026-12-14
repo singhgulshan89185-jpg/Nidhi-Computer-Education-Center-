@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nidhi Computer Education Center Sariya</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+}
+
+header {
+  background: linear-gradient(135deg, #123d75, #007bff);
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+
+header h1 {
+  font-size: 25px;
+  margin: 0;
+}
+
+header p {
+  margin: 8px;
+}
+
+header h2 {
+  margin-top: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 22px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #ccc;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #123d75;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+textarea {
+  height: 90px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 22px;
+  background: #123d75;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+button:disabled {
+  background: gray;
+}
+
+#message {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 18px;
+}
+
+footer {
+  background: #123d75;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+footer p {
+  margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Nidhi Computer Education Center</h1>
+  <p>Sariya, Chhattisgarh</p>
+  <h2>Online Admission Form</h2>
+  <p>अपना ऑनलाइन प्रवेश फॉर्म भरें</p>
+</header>
+
+<div class="container">
+
+<form id="admissionForm">
+
+<label>Student Full Name</label>
+<input name="Student Name" type="text" required>
+
+<label>Father Name</label>
+<input name="Father Name" type="text" required>
+
+<label>Mother Name</label>
+<input name="Mother Name" type="text" required>
+
+<label>Mobile Number</label>
+<input name="Mobile" type="tel"
+pattern="[0-9]{10}" maxlength="10" required>
+
+<label>Email Address</label>
+<input name="Email" type="email">
+
+<label>Full Address</label>
+<textarea name="Address" required></textarea>
+
+<label>Select Course</label>
+<select name="Course" required>
+<option value="">Select Course</option>
+<option>Basic Computer</option>
+<option>Tally Prime</option>
+<option>DCA</option>
+<option>PGDCA</option>
+</select>
+
+<button type="submit" id="submitBtn">
+Submit Admission
+</button>
+
+<p id="message"></p>
+
+</form>
+
+</div>
+
+<footer>
+  <p>Nidhi Computer Education Center Sariya</p>
+  <p>Contact: 9131431516 / 9302553075</p>
+</footer>
+
+<script>
+
+const form = document.getElementById("admissionForm");
+const message = document.getElementById("message");
+const btn = document.getElementById("submitBtn");
+
+// SheetDB API URL
+const API_URL = "https://sheetdb.io/api/v1/l7a8rojbztox3";
+
+form.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  btn.disabled = true;
+  btn.textContent = "Submitting...";
+  message.textContent = "";
+
+  const data = {};
+
+  new FormData(form).forEach((value, key) => {
+    data[key] = value;
+  });
+
+  try {
+
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        data: [data]
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Submission failed");
+    }
+
+    message.textContent =
+      "Admission Form Submitted Successfully!";
+
+    message.style.color = "green";
+
+    form.reset();
+
+  } catch (error) {
+
+    message.textContent =
+      "Submission Failed! Please Try Again.";
+
+    message.style.color = "red";
+
+  }
+
+  btn.disabled = false;
+  btn.textContent = "Submit Admission";
+
+});
+
+</script>
+
+</body>
+</html>
